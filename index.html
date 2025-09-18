@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CleanSky Dashboard</title>
+
+<!-- Hoja de estilos -->
+<link rel="stylesheet" href="style.css">
+
+<!-- Leaflet y Chart.js -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+<!-- Side Bar -->
+<nav>
+  <div>
+    <div>
+      <h1>_______</h1>
+      <div class="subtitle">NASA Space Apps</div>
+    </div>
+    <div id="navLinks">
+      <div class="nav-item active" data-section="Dashboard">
+        <span>Dashboard</span><span class="nav-number">01</span>
+      </div>
+      <div class="nav-item" data-section="Zonas">
+        <span>Zonas</span><span class="nav-number">02</span>
+      </div>
+      <div class="nav-item" data-section="Historial">
+        <span>Historial</span><span class="nav-number">03</span>
+      </div>
+      <div class="nav-item" data-section="Configuración">
+        <span>Configuración</span><span class="nav-number">04</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Contenido principal -->
+<main>
+  <h2 id="sectionTitle">Dashboard</h2>
+
+  <div class="cards">
+    <div class="card">
+      <h3>AQI</h3>
+      <p id="aqi" class="value">--</p>
+      <span id="aqiBadge" class="badge">--</span>
+    </div>
+    <div class="card">
+      <h3>PM2.5</h3>
+      <p id="pm" class="value">-- µg/m³</p>
+    </div>
+    <div class="card">
+      <h3>Clima</h3>
+      <p id="weather" class="value">--</p>
+    </div>
+  </div>
+
+  <div id="map"></div>
+
+  <div class="card">
+    <h3>Pronóstico PM2.5 – próximas 6 horas</h3>
+    <canvas id="forecast" height="100"></canvas>
+  </div>
+
+  <p class="note">
+    Fuentes previstas: NASA TEMPO, OpenAQ, Open-Meteo.  
+</main>
+
+<!-- Archivo JavaScript -->
+<script src="main.js"></script>
+</body>
+</html>
